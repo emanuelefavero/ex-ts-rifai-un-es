@@ -8,14 +8,16 @@ Esercizio di migrazione da JavaScript a TypeScript, dal mio corso web dev (speci
 
 ## Sviluppo locale
 
-Per avviare il progetto in locale, eseguire i seguenti comandi:
+> Clona e avvia in locale il backend di [boolean-it/resources](https://github.com/boolean-it/resources) sulla porta `3333`.
+
+Installa le dipendenze e avvia il progetto:
 
 ```bash
-npm install
+npm ci --prefix ex-js-promise-combinators-dashboard
 npm run dev
 ```
 
-TypeCheck, lint:
+Per controllare i tipi ed eseguire il lint, usa questi comandi dalla root:
 
 ```bash
 npm run typecheck
