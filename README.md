@@ -1,3 +1,26 @@
 # Rifai un Esercizio
 
-<img src="public/favicon.svg" alt="TypeScript" width="48" />
+<img src="favicon.svg" alt="TypeScript" width="48" />
+
+Esercizio di migrazione da JavaScript a TypeScript, dal mio corso web dev (specializzazione Frontend).
+
+> Per questo esercizio ho scelto [Dashboard della città](ex-js-promise-combinators-dashboard/README.md).
+
+## Consegna
+
+Scegli un esercizio tra [**Il compleanno dello chef**](https://github.com/emanuelefavero/ex-js-async-chef) e [**Dashboard della città**](https://github.com/emanuelefavero/ex-js-promise-combinators-dashboard) del Modulo 1 – Advanced JavaScript e riscrivilo utilizzando TypeScript.
+
+Tipizza tutte le variabili, funzioni e strutture dati in modo esplicito, e verifica che il comportamento finale sia identico alla versione in JavaScript.
+
+Puoi partire da un nuovo progetto Vite oppure aggiungere TypeScript a un progetto esistente.
+
+### Bonus
+
+Scegli un esercizio tra [**Carrello della Spesa**](https://github.com/emanuelefavero/ex-react-usereducer-spesa), [**Lista di Politici**](https://github.com/emanuelefavero/ex-react-usememo-politici), [**Autocomplete**](https://github.com/emanuelefavero/ex-react-usecallback-autocomplete) e [**Web Developer Signup**](https://github.com/emanuelefavero/ex-react-useref-signup) del Modulo 2 – Advanced React e riscrivilo in React + TypeScript.
+
+Tipizza gli elementi seguenti:
+
+- Le props dei componenti
+- Eventuali hook (`useState`, `useReducer`, `useRef`, `useContext`)
+
+Avvia il progetto e verifica che tutte le tipizzazioni siano corrette.
