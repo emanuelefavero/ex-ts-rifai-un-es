@@ -2,12 +2,20 @@
   "name": "ex-js-promise-combinators-dashboard",
   "version": "1.0.0",
   "description": "",
-  "main": "solutions.js",
   "scripts": {
-    "dev": "node --watch ."
+    "dev": "node --watch solutions.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint solutions.ts",
+    "lint:fix": "oxlint solutions.ts --fix"
   },
   "keywords": [],
   "author": "Emanuele Favero <emafaux89@gmail.com> (https://emanuelefavero.com/)",
   "license": "MIT",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "^7.1.2"
+  }
 }

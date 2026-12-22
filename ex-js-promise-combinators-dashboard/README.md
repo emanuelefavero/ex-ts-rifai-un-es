@@ -4,15 +4,18 @@ Esercizi di Promise combinators in JavaScript, dal mio corso web dev (specializz
 
 ## Avvio
 
-Con Node.js e npm installati, dalla cartella del progetto:
+Con Node.js 26 e npm installati, esegui questi comandi dalla cartella del progetto.
 
 ```bash
+npm install
 npm run dev
 ```
 
-Lo script esegue [solutions.js](solutions.js), dove sono presenti le soluzioni agli esercizi.
+Lo script esegue [solutions.ts](solutions.ts) nel terminale e lo riavvia al salvataggio.
 
 > Nota: Assicurati di clonare e avviare l'[Api locale](https://github.com/boolean-it/resources) (porta `3333`)
+
+`npm run typecheck` controlla i tipi e `npm run lint` esegue Oxlint.
 
 ## Esercizio: Dashboard della città
 

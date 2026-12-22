@@ -5,7 +5,7 @@ const BASE_URL = 'http://localhost:3333';
 const RESOURCES = ['destinations', 'weathers', 'airports'];
 const QUERY = 'london'; // Change to "vienna" to test partial data
 
-const fetchJson = async url => {
+const fetchJson = async (url) => {
   const response = await fetch(url);
 
   if (!response.ok)
@@ -15,9 +15,9 @@ const fetchJson = async url => {
 };
 
 // Exercise
-const getDashboardData = async query => {
+const getDashboardData = async (query) => {
   const results = await Promise.allSettled(
-    RESOURCES.map(resource =>
+    RESOURCES.map((resource) =>
       fetchJson(`${BASE_URL}/${resource}?search=${query}`),
     ),
   );
