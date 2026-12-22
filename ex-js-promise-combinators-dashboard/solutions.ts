@@ -65,6 +65,13 @@ const fetchResource = async <T>(
   return item;
 };
 
+const readResult = <T>(resource: string, result: PromiseSettledResult<T>) => {
+  if (result.status === 'fulfilled') return result.value;
+
+  console.error(`Failed to fetch ${resource}:`, result.reason);
+  return null;
+};
+
 const getDashboardData = async (query: string) => {
   const [destinationResult, weatherResult, airportResult] =
     await Promise.allSettled([
@@ -73,15 +80,9 @@ const getDashboardData = async (query: string) => {
       fetchResource('airports', query, isAirport),
     ]);
 
-  for (const result of [destinationResult, weatherResult, airportResult])
-    if (result.status === 'rejected') console.error(result.reason); // Log error
-
-  const destination =
-    destinationResult.status === 'fulfilled' ? destinationResult.value : null;
-  const weather =
-    weatherResult.status === 'fulfilled' ? weatherResult.value : null;
-  const airport =
-    airportResult.status === 'fulfilled' ? airportResult.value : null;
+  const destination = readResult('destinations', destinationResult);
+  const weather = readResult('weathers', weatherResult);
+  const airport = readResult('airports', airportResult);
 
   return {
     city: destination?.name ?? null,
