@@ -39,19 +39,22 @@ const BASE_URL = 'http://localhost:3333';
 const QUERY = 'london';
 
 // Functions
+const fetchJson = async (url: string, options?: RequestInit) => {
+  const response = await fetch(url, options);
+  if (!response.ok)
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+  return response.json();
+};
+
 const fetchResource = async <T>(
   resource: string,
   query: string,
   guard: TypeGuard<T>,
 ) => {
-  const response = await fetch(
+  const data: unknown = await fetchJson(
     `${BASE_URL}/${resource}?search=${encodeURIComponent(query)}`,
   );
 
-  if (!response.ok)
-    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-
-  const data: unknown = await response.json();
   if (!Array.isArray(data))
     throw new Error(`Expected an array for ${resource}`);
   if (data.length === 0) return null;
