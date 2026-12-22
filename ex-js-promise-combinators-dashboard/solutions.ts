@@ -1,33 +1,84 @@
 /** @fileoverview Exercise solutions */
 
+// Types
+type TypeGuard<T> = (data: unknown) => data is T;
+
+type Destination = {
+  name: string;
+  country: string;
+};
+
+type Weather = {
+  temperature: number;
+  weather_description: string;
+};
+
+type Airport = {
+  name: string;
+};
+
+// Type Guards
+const isRecord = (data: unknown): data is Record<string, unknown> =>
+  typeof data === 'object' && data !== null && !Array.isArray(data);
+
+const isDestination = (data: unknown): data is Destination =>
+  isRecord(data) &&
+  typeof data.name === 'string' &&
+  typeof data.country === 'string';
+
+const isWeather = (data: unknown): data is Weather =>
+  isRecord(data) &&
+  typeof data.temperature === 'number' &&
+  typeof data.weather_description === 'string';
+
+const isAirport = (data: unknown): data is Airport =>
+  isRecord(data) && typeof data.name === 'string';
+
 // Config
 const BASE_URL = 'http://localhost:3333';
-const RESOURCES = ['destinations', 'weathers', 'airports'];
-const QUERY = 'london'; // Change to "vienna" to test partial data
+const QUERY = 'london';
 
-const fetchJson = async (url) => {
-  const response = await fetch(url);
+// Functions
+const fetchResource = async <T>(
+  resource: string,
+  query: string,
+  guard: TypeGuard<T>,
+) => {
+  const response = await fetch(
+    `${BASE_URL}/${resource}?search=${encodeURIComponent(query)}`,
+  );
 
   if (!response.ok)
     throw new Error(`HTTP ${response.status}: ${response.statusText}`);
 
-  return response.json();
+  const data: unknown = await response.json();
+  if (!Array.isArray(data))
+    throw new Error(`Expected an array for ${resource}`);
+  if (data.length === 0) return null;
+
+  const item: unknown = data[0];
+  if (!guard(item)) throw new Error(`Invalid data for ${resource}`);
+
+  return item;
 };
 
-// Exercise
-const getDashboardData = async (query) => {
-  const results = await Promise.allSettled(
-    RESOURCES.map((resource) =>
-      fetchJson(`${BASE_URL}/${resource}?search=${query}`),
-    ),
-  );
+const getDashboardData = async (query: string) => {
+  const [destinationResult, weatherResult, airportResult] =
+    await Promise.allSettled([
+      fetchResource('destinations', query, isDestination),
+      fetchResource('weathers', query, isWeather),
+      fetchResource('airports', query, isAirport),
+    ]);
 
-  const [destination, weather, airport] = results.map((result, index) => {
-    if (result.status === 'rejected')
-      console.error(`Failed to fetch ${RESOURCES[index]}:`, result.reason);
+  for (const result of [destinationResult, weatherResult, airportResult])
+    if (result.status === 'rejected') console.error(result.reason); // Log error
 
-    return result.value?.[0] ?? null;
-  });
+  const destination =
+    destinationResult.status === 'fulfilled' ? destinationResult.value : null;
+  const weather =
+    weatherResult.status === 'fulfilled' ? weatherResult.value : null;
+  const airport =
+    airportResult.status === 'fulfilled' ? airportResult.value : null;
 
   return {
     city: destination?.name ?? null,
@@ -57,8 +108,9 @@ const main = async () => {
 
     console.log(messages.filter(Boolean).join('\n'));
   } catch (error) {
-    console.error('Error:', error.message);
+    if (error instanceof Error) console.error('Error:', error.message);
+    else console.error('Error:', error);
   }
 };
 
-main();
+await main();
