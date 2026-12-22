@@ -1,0 +1,14 @@
+{
+  "name": "ex-ts-rifai-un-es",
+  "version": "1.0.0",
+  "description": "<img src=\"favicon.svg\" alt=\"TypeScript\" width=\"48\" />",
+  "scripts": {
+    "dev": "npm run dev --prefix ./ex-js-promise-combinators-dashboard",
+    "typecheck": "npm run typecheck --prefix ./ex-js-promise-combinators-dashboard",
+    "lint": "npm run lint --prefix ./ex-js-promise-combinators-dashboard"
+  },
+  "keywords": [],
+  "author": "Emanuele Favero <emafaux89@gmail.com> (https://emanuelefavero.com/)",
+  "license": "MIT",
+  "type": "module"
+}
