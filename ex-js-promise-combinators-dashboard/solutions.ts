@@ -46,7 +46,7 @@ const isAirport = (data: unknown): data is Airport =>
 const BASE_URL = 'http://localhost:3333';
 const QUERY = 'london';
 
-// Functions
+// Api
 const fetchJson = async (
   url: string,
   options?: RequestInit,
