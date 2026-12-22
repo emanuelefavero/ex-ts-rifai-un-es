@@ -43,15 +43,15 @@ const isAirport = (data: unknown): data is Airport =>
   isRecord(data) && typeof data.name === 'string';
 
 // Config
-const BASE_URL = 'http://localhost:3333';
-const QUERY = 'london';
+const BASE_URL: string = 'http://localhost:3333';
+const QUERY: string = 'london';
 
 // Api
 const fetchJson = async (
   url: string,
   options?: RequestInit,
 ): Promise<unknown> => {
-  const response = await fetch(url, options);
+  const response: Response = await fetch(url, options);
   if (!response.ok)
     throw new Error(`HTTP ${response.status}: ${response.statusText}`);
   return response.json();
@@ -62,7 +62,7 @@ const fetchResource = async <T>(
   query: string,
   guard: TypeGuard<T>,
 ): Promise<T | null> => {
-  const data = await fetchJson(
+  const data: unknown = await fetchJson(
     `${BASE_URL}/${resource}?search=${encodeURIComponent(query)}`,
   );
 
@@ -87,16 +87,22 @@ const readResult = <T>(
 };
 
 const getDashboardData = async (query: string): Promise<DashboardData> => {
-  const [destinationResult, weatherResult, airportResult] =
-    await Promise.allSettled([
-      fetchResource('destinations', query, isDestination),
-      fetchResource('weathers', query, isWeather),
-      fetchResource('airports', query, isAirport),
-    ]);
+  const [destinationResult, weatherResult, airportResult]: [
+    PromiseSettledResult<Destination | null>,
+    PromiseSettledResult<Weather | null>,
+    PromiseSettledResult<Airport | null>,
+  ] = await Promise.allSettled([
+    fetchResource('destinations', query, isDestination),
+    fetchResource('weathers', query, isWeather),
+    fetchResource('airports', query, isAirport),
+  ]);
 
-  const destination = readResult('destinations', destinationResult);
-  const weather = readResult('weathers', weatherResult);
-  const airport = readResult('airports', airportResult);
+  const destination: Destination | null = readResult(
+    'destinations',
+    destinationResult,
+  );
+  const weather: Weather | null = readResult('weathers', weatherResult);
+  const airport: Airport | null = readResult('airports', airportResult);
 
   return {
     city: destination?.name ?? null,
@@ -108,13 +114,13 @@ const getDashboardData = async (query: string): Promise<DashboardData> => {
 };
 
 // Run
-const main = async () => {
+const main = async (): Promise<void> => {
   try {
-    const data = await getDashboardData(QUERY);
+    const data: DashboardData = await getDashboardData(QUERY);
 
     // console.log('Dashboard data:', data); // Debug
 
-    const messages = [
+    const messages: (string | false | null)[] = [
       data.city && data.country && `${data.city} is in ${data.country}.`,
 
       data.temperature != null &&
@@ -125,7 +131,7 @@ const main = async () => {
     ];
 
     console.log(messages.filter(Boolean).join('\n'));
-  } catch (error) {
+  } catch (error: unknown) {
     if (error instanceof Error) console.error('Error:', error.message);
     else console.error('Error:', error);
   }
