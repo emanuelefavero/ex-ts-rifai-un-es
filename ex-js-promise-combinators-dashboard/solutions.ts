@@ -17,6 +17,14 @@ type Airport = {
   name: string;
 };
 
+type DashboardData = {
+  city: string | null;
+  country: string | null;
+  temperature: number | null;
+  weather: string | null;
+  airport: string | null;
+};
+
 // Type Guards
 const isRecord = (data: unknown): data is Record<string, unknown> =>
   typeof data === 'object' && data !== null && !Array.isArray(data);
@@ -39,7 +47,10 @@ const BASE_URL = 'http://localhost:3333';
 const QUERY = 'london';
 
 // Functions
-const fetchJson = async (url: string, options?: RequestInit) => {
+const fetchJson = async (
+  url: string,
+  options?: RequestInit,
+): Promise<unknown> => {
   const response = await fetch(url, options);
   if (!response.ok)
     throw new Error(`HTTP ${response.status}: ${response.statusText}`);
@@ -50,8 +61,8 @@ const fetchResource = async <T>(
   resource: string,
   query: string,
   guard: TypeGuard<T>,
-) => {
-  const data: unknown = await fetchJson(
+): Promise<T | null> => {
+  const data = await fetchJson(
     `${BASE_URL}/${resource}?search=${encodeURIComponent(query)}`,
   );
 
@@ -65,14 +76,17 @@ const fetchResource = async <T>(
   return item;
 };
 
-const readResult = <T>(resource: string, result: PromiseSettledResult<T>) => {
+const readResult = <T>(
+  resource: string,
+  result: PromiseSettledResult<T>,
+): T | null => {
   if (result.status === 'fulfilled') return result.value;
 
   console.error(`Failed to fetch ${resource}:`, result.reason);
   return null;
 };
 
-const getDashboardData = async (query: string) => {
+const getDashboardData = async (query: string): Promise<DashboardData> => {
   const [destinationResult, weatherResult, airportResult] =
     await Promise.allSettled([
       fetchResource('destinations', query, isDestination),
