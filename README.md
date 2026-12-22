@@ -6,6 +6,22 @@ Esercizio di migrazione da JavaScript a TypeScript, dal mio corso web dev (speci
 
 > Per questo esercizio ho scelto [Dashboard della città](ex-js-promise-combinators-dashboard/README.md).
 
+## Sviluppo locale
+
+Per avviare il progetto in locale, eseguire i seguenti comandi:
+
+```bash
+npm install
+npm run dev
+```
+
+TypeCheck, lint:
+
+```bash
+npm run typecheck
+npm run lint
+```
+
 ## Consegna
 
 Scegli un esercizio tra [**Il compleanno dello chef**](https://github.com/emanuelefavero/ex-js-async-chef) e [**Dashboard della città**](https://github.com/emanuelefavero/ex-js-promise-combinators-dashboard) del Modulo 1 – Advanced JavaScript e riscrivilo utilizzando TypeScript.
