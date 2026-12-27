@@ -22,7 +22,7 @@ export const App = () => {
 
     const formattedSearch = filter.search.trim().toLowerCase();
 
-    return state.data.filter(politician => {
+    return state.data.filter((politician) => {
       const isInName = politician.name.toLowerCase().includes(formattedSearch);
       const isInBio = politician.biography
         .toLowerCase()
@@ -39,7 +39,7 @@ export const App = () => {
   // Derive unique positions from the fetched politicians
   const uniquePositions = useMemo(() => {
     if (state.step !== 'success') return [];
-    const positions = state.data.map(politician => politician.position);
+    const positions = state.data.map((politician) => politician.position);
     return Array.from(new Set(positions));
   }, [state]);
 
