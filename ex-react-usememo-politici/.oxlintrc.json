@@ -4,7 +4,7 @@
     "browser": true,
     "es2024": true
   },
-  "plugins": ["eslint", "oxc", "react", "import"],
+  "plugins": ["eslint", "oxc", "react", "typescript", "import"],
   "categories": {
     "correctness": "error"
   },
