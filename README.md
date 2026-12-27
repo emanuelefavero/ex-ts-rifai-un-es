@@ -5,6 +5,8 @@
 Esercizio di migrazione da JavaScript a TypeScript, dal mio corso web dev (specializzazione Frontend).
 
 > Per questo esercizio ho scelto [Dashboard della città](ex-js-promise-combinators-dashboard/README.md).
+>
+> Per il bonus ho scelto [Lista di Politici](https://github.com/emanuelefavero/ex-react-usememo-politici).
 
 ## Sviluppo locale
 
@@ -23,6 +25,13 @@ Per controllare i tipi ed eseguire il lint, usa questi comandi dalla root:
 npm run typecheck
 npm run lint
 ```
+
+## Soluzioni
+
+Puoi trovare le soluzioni ai rispettivi esercizi nelle seguenti cartelle:
+
+- Esercizio base: [ex-js-promise-combinators-dashboard](ex-js-promise-combinators-dashboard)
+- Bonus: [ex-react-usememo-politici](ex-react-usememo-politici)
 
 ## Consegna
 
