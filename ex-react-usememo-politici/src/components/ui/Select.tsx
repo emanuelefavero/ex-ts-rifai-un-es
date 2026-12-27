@@ -2,7 +2,9 @@ import './Select.css';
 import { ChevronDown } from 'lucide-react';
 import { cx } from '@/lib/utils';
 
-export const Select = ({ className = '', children, ...props }) => (
+type SelectProps = React.ComponentProps<'select'>;
+
+export const Select = ({ className = '', children, ...props }: SelectProps) => (
   <div className='select-wrapper'>
     <select className={cx('select', className)} {...props}>
       {children}

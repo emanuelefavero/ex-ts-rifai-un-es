@@ -7,11 +7,15 @@ const badgeVariant = Object.freeze({
   danger: 'danger',
 });
 
+type BadgeProps = React.ComponentProps<'span'> & {
+  variant?: keyof typeof badgeVariant;
+};
+
 export const Badge = ({
   variant = badgeVariant.default,
   className = '',
   ...props
-}) => (
+}: BadgeProps) => (
   <span className={cx('badge', 'text-xs', variant, className)} {...props} />
 );
 

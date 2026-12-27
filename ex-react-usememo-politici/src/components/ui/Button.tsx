@@ -8,12 +8,16 @@ const buttonVariant = Object.freeze({
   ghost: 'ghost',
 });
 
+type ButtonProps = React.ComponentProps<'button'> & {
+  variant?: keyof typeof buttonVariant;
+};
+
 export const Button = ({
-  type = 'button',
   variant = buttonVariant.primary,
+  type = 'button',
   className = '',
   ...props
-}) => (
+}: ButtonProps) => (
   <button type={type} className={cx('button', variant, className)} {...props} />
 );
 

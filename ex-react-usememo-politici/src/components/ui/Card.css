@@ -21,6 +21,10 @@
     border-bottom: 1px solid var(--border);
   }
 
+  .card-title {
+    text-wrap: wrap;
+  }
+
   .card-image {
     width: 100%;
     height: auto;
