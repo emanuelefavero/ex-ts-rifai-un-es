@@ -1,0 +1,15 @@
+.politician-card {
+  .card-image {
+    height: 300px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0.5rem;
+  }
+
+  .header,
+  .content {
+    > :not(:first-child) {
+      margin-top: 0.5rem;
+    }
+  }
+}
