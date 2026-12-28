@@ -1,20 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import { PoliticiansFilters } from './components/PoliticiansFilters';
 import { PoliticiansList } from './components/PoliticiansList';
+import { isPoliticians } from './guards';
 import { fetchJson } from './lib/api';
+import type { AsyncState, Politician, PoliticiansFilter } from './types';
 import './App.css';
 
 const API_URL = 'http://localhost:3333';
 const RESOURCE = 'politicians';
 
-const initialFilter = {
+const initialFilter: PoliticiansFilter = {
   search: '',
   position: '',
 };
 
 export const App = () => {
   const [filter, setFilter] = useState(initialFilter);
-  const [state, setState] = useState({ step: 'idle' });
+  const [state, setState] = useState<AsyncState<Politician[]>>({
+    step: 'idle',
+  });
 
   // Filter politicians based on search and position criteria
   const filteredPoliticians = useMemo(() => {
@@ -49,9 +53,14 @@ export const App = () => {
 
       try {
         const data = await fetchJson(`${API_URL}/${RESOURCE}`);
+
+        if (!isPoliticians(data)) throw new Error('Invalid politicians data');
+
         setState({ step: 'success', data });
       } catch (error) {
-        setState({ step: 'error', error: error.message });
+        const message =
+          error instanceof Error ? error.message : 'Unknown error';
+        setState({ step: 'error', error: message });
       }
     };
 
