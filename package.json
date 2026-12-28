@@ -5,7 +5,12 @@
   "scripts": {
     "dev": "npm run dev --prefix ./ex-js-promise-combinators-dashboard",
     "typecheck": "npm run typecheck --prefix ./ex-js-promise-combinators-dashboard",
-    "lint": "npm run lint --prefix ./ex-js-promise-combinators-dashboard"
+    "lint": "npm run lint --prefix ./ex-js-promise-combinators-dashboard",
+    "dev:bonus": "npm run dev --prefix ./ex-react-usememo-politici",
+    "typecheck:bonus": "npm run typecheck --prefix ./ex-react-usememo-politici",
+    "lint:bonus": "npm run lint --prefix ./ex-react-usememo-politici",
+    "build:bonus": "npm run build --prefix ./ex-react-usememo-politici",
+    "preview:bonus": "npm run preview --prefix ./ex-react-usememo-politici"
   },
   "keywords": [],
   "author": "Emanuele Favero <emafaux89@gmail.com> (https://emanuelefavero.com/)",
