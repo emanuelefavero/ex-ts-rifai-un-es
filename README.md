@@ -1,4 +1,4 @@
-# Rifai un Esercizio
+# TypeScript: Rifai un Esercizio
 
 <img src="favicon.svg" alt="TypeScript" width="48" />
 
@@ -10,21 +10,30 @@ Esercizio di migrazione da JavaScript a TypeScript, dal mio corso web dev (speci
 
 ## Sviluppo locale
 
-> Clona e avvia in locale il backend di [boolean-it/resources](https://github.com/boolean-it/resources) sulla porta `3333`.
+Prima di cominciare avvia il backend di [boolean-it/resources](https://github.com/boolean-it/resources) sulla porta `3333`.
 
-Installa le dipendenze e avvia il progetto:
+### Dashboard della città
 
 ```bash
 npm ci --prefix ex-js-promise-combinators-dashboard
 npm run dev
 ```
 
-Per controllare i tipi ed eseguire il lint, usa questi comandi dalla root:
+### Lista di Politici (bonus)
 
 ```bash
-npm run typecheck
-npm run lint
+npm ci --prefix ex-react-usememo-politici
+npm run dev:bonus
 ```
+
+### Controlli
+
+| Comando            | Dashboard           | Lista di Politici         |
+| ------------------ | ------------------- | ------------------------- |
+| Controllo dei tipi | `npm run typecheck` | `npm run typecheck:bonus` |
+| Lint               | `npm run lint`      | `npm run lint:bonus`      |
+
+Per creare la build del bonus e provarla in locale, esegui `npm run build:bonus` e poi `npm run preview:bonus`.
 
 ## Soluzioni
 
@@ -51,3 +60,11 @@ Tipizza gli elementi seguenti:
 - Eventuali hook (`useState`, `useReducer`, `useRef`, `useContext`)
 
 Avvia il progetto e verifica che tutte le tipizzazioni siano corrette.
+
+&nbsp;
+
+---
+
+&nbsp;
+
+[**Go To Top &nbsp; ⬆️**](#typescript-rifai-un-esercizio)
