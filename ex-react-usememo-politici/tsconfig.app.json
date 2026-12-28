@@ -11,8 +11,6 @@
       "@/*": ["./src/*"]
     },
 
-    "allowJs": true,
-    "checkJs": false,
     "allowImportingTsExtensions": true,
     "moduleDetection": "force",
     "noEmit": true,
@@ -21,6 +19,7 @@
 
     "strict": true,
     "noUnusedLocals": true,
+    "noImplicitOverride": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
